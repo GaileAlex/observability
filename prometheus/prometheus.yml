@@ -11,6 +11,7 @@ scrape_configs:
       - targets:
           - cv-app:8081
           - cv-whisper-app:8081
+          - cv-imagegen-app:8081
     relabel_configs:
       # instance = the container name, as in the probes below
       - source_labels: [ __address__ ]
