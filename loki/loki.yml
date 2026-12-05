@@ -27,7 +27,7 @@ schema_config:
         period: 24h
 
 limits_config:
-  retention_period: 90d
+  retention_period: 180d
   # the data never goes back further than the retention, so a long range in Grafana is no reason to refuse the query
   max_query_length: 0
   # the first start takes the logs the containers still have: up to a week back

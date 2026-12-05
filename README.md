@@ -9,9 +9,9 @@ All parts are free and self-hosted; nothing is sent outside, only Grafana is pub
 | Part | Version | What it does |
 |---|---|---|
 | Grafana | 13.2 | dashboards, alerts by e-mail |
-| Loki | 3.7 | logs, kept 90 days |
+| Loki | 3.7 | logs, kept 180 days |
 | Alloy | 1.20 | reads the logs of the containers through the Docker API |
-| Prometheus | 3.15 | metrics, kept 90 days |
+| Prometheus | 3.15 | metrics, kept 180 days |
 | cAdvisor | 0.60 | CPU and memory of the containers |
 | nvidia_gpu_exporter | 1.15 | load, memory, temperature of the GPU (nvidia-smi) |
 | blackbox exporter | 0.28 | is Kokoro / the Whisper service / Ollama / the site / the way out to the Internet answering |
@@ -95,8 +95,8 @@ drops the Cyrillic of the slug (`/d/gaile-slow/gaileee-`, not the `url` of `/api
 
 ## Deleting stored data
 
-Both keep 90 days; to drop the data of some containers before that (as was done on 2026-11-20 for the throwaway
-ones), with a selector of the containers, e.g. `{container=~".+", container!~"cv-app|cv-ui|..."}`:
+Both keep 180 days; to drop the data of some containers before that (as was done on 2026-11-20 for
+the throwaway ones), with a selector of the containers, e.g. `{container=~".+", container!~"cv-app|cv-ui|..."}`:
 
 - **Loki**: `POST /loki/api/v1/delete?query=<selector>&start=<unix>&end=<unix>` (from inside the network, e.g.
   `docker exec obs-grafana wget -qO- --post-data= "http://obs-loki:3100/loki/api/v1/delete?..."`). The compactor
